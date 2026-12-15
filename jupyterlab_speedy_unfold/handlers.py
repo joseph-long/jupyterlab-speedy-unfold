@@ -1,6 +1,6 @@
 import os
 import time
-import orjson
+import fastsimdjson
 
 import tornado
 from jupyter_server.base.handlers import APIHandler
@@ -229,4 +229,4 @@ def _join_api_path(parent: str, child: str) -> str:
 
 
 def _encode_json(payload: object) -> str | bytes:
-    return orjson.dumps(payload)
+    return fastsimdjson.dumpb(payload)
