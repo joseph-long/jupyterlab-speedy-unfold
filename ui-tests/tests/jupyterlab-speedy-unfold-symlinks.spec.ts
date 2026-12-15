@@ -9,7 +9,9 @@ import { itemByPath } from './helpers/selectors';
 import { ensureFolderExpanded } from './helpers/tree-ui';
 import { buildLabUrl } from './helpers/urls';
 
-const TARGET_URL = process.env.TARGET_URL ?? 'http://localhost:10888';
+const TARGET_URL =
+  process.env.TARGET_URL ??
+  `http://127.0.0.1:${process.env.JLAB_TEST_PORT ?? '10888'}`;
 
 let fixtureRoot = '';
 
