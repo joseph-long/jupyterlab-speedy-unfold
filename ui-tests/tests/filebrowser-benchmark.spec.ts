@@ -18,7 +18,9 @@ import { itemByPath } from './helpers/selectors';
 import { isRowVisibleInContainer, materializeRow } from './helpers/tree-ui';
 import { buildLabUrl, buildTreeEndpointUrl } from './helpers/urls';
 
-const TARGET_URL = process.env.TARGET_URL ?? 'http://localhost:10888';
+const TARGET_URL =
+  process.env.TARGET_URL ??
+  `http://127.0.0.1:${process.env.JLAB_TEST_PORT ?? '10888'}`;
 const SAMPLE_COUNT = Number(process.env.BENCHMARK_SAMPLE_COUNT ?? '3');
 const PARALLEL_USERS = Number(process.env.BENCHMARK_PARALLEL_USERS ?? '2');
 const VERBOSE = process.env.VERBOSE === '1';
